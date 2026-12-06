@@ -128,12 +128,18 @@
     .gb-field input{
       background:var(--panel); border:1px solid var(--line); border-radius:10px;
       color:var(--text); padding:12px 14px; font:inherit;
+      font-size:16px;                 /* 휴대폰에서 글자가 작아 자동 확대되는 것을 막음 */
     }
     .gb-field input:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
     .gb-count{ justify-self:end; color:var(--muted); font-size:.85rem; font-weight:600; }
     .gb-count.is-max{ color:var(--accent-dark); font-weight:800; }
     #gb-submit{ justify-self:start; border:none; cursor:pointer; }
     #gb-submit:disabled{ opacity:.6; cursor:progress; }
+
+    /* 좁은 화면(휴대폰): 남기기 버튼을 누르기 쉽게 가로 전체 폭 + 충분한 높이 */
+    @media (max-width:600px){
+      #gb-submit{ justify-self:stretch; width:100%; min-height:44px; }
+    }
 
     .gb-status{ margin:12px 0 0; min-height:1.4em; font-weight:700; }
     .gb-status.is-error{ color:#c0392b; }
